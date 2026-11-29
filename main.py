@@ -4,6 +4,7 @@ from game import Game, MovementHandler, SharedQueue
 from menu import Menu
 from controls import ControlsScreen
 from keybinds import Keybinds
+from bot import BotController
 
 pygame.init()
 WINDOW_W = 1366
@@ -17,11 +18,12 @@ mode = None
 menu = Menu(screen, WINDOW_W, WINDOW_H)
 keybinds = Keybinds()
 controls = ControlsScreen(screen, WINDOW_W, WINDOW_H, keybinds)
+BOT_PPS = 5
 
 def start_game(mode):
     # builds fresh games, renderers and input handlers for the chosen mode
     queue = SharedQueue()
-    if mode == 'versus':
+    if mode == 'versus' or mode == 'bot':
         tetris_p1 = Game(WINDOW_W, WINDOW_H, WINDOW_W / 5.95, 1, mode, queue, keybinds=keybinds.get(1))
         tetris_p2 = Game(WINDOW_W, WINDOW_H, WINDOW_W / 1.55, 2, mode, queue, keybinds=keybinds.get(2))
         tetris_p1.opponent = tetris_p2
@@ -34,10 +36,12 @@ def start_game(mode):
     renderers = [Renderer(screen, WINDOW_W, WINDOW_H) for _ in games]
     input_handlers = []
     for game in games:
-        handling = keybinds.get_handling(game.player)
-        input_handlers.append(MovementHandler(handling['das'], handling['arr']))
+        if mode == 'bot' and game.player == 2:
+            input_handlers.append(BotController(BOT_PPS))
+        else:
+            handling = keybinds.get_handling(game.player)
+            input_handlers.append(MovementHandler(handling['das'], handling['arr']))
     return games, renderers, input_handlers
-
 i = 0
 start = pygame.time.get_ticks()
 while running:
@@ -48,7 +52,7 @@ while running:
                 action = menu.handle_event(event)
                 if action == 'quit':
                     running = False
-                elif action in ('sprint', 'versus'):
+                elif action in ('sprint', 'versus', 'bot'):
                     mode = action
                     games, renderers, input_handlers = start_game(mode)
                     state = 'game'
@@ -61,9 +65,12 @@ while running:
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 state = 'menu'
             else:
-                for game, input_handler in zip(games, input_handlers):
-                    game.handle_event(event)
-                    input_handler.handle_event(event, game)
+                for game, controller in zip(games, input_handlers):
+                    if isinstance(controller, BotController):
+                        controller.handle_event(event, game)
+                    else:
+                        game.handle_event(event)
+                        controller.handle_event(event, game)
 
         if state == 'menu':
             menu.draw()

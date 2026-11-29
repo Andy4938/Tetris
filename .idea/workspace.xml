@@ -4,11 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="dellacherie implemented with tests">
-      <change afterPath="$PROJECT_DIR$/.idea/dictionaries/project.xml" afterDir="false" />
+    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="press 1 to place using dellacherie">
+      <change afterPath="$PROJECT_DIR$/bot.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dellacherie.py" beforeDir="false" afterPath="$PROJECT_DIR$/dellacherie.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/keybinds.json" beforeDir="false" afterPath="$PROJECT_DIR$/keybinds.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/menu.py" beforeDir="false" afterPath="$PROJECT_DIR$/menu.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/render.py" beforeDir="false" afterPath="$PROJECT_DIR$/render.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,61 +49,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0009631188132821" />
-      <entry key="MS500" value="1.264954488708507" />
-      <entry key="S2" value="2.0602927660394963" />
-      <entry key="S5" value="2.53018078322508" />
-      <entry key="S10" value="2.7524484195473353" />
-      <entry key="S30" value="3.2928604765146336" />
-      <entry key="S60" value="4.906735290593128" />
-      <entry key="M2" value="9.355558534623981" />
-      <entry key="M5" value="23.481747196964747" />
-      <entry key="M10" value="54.16838402839422" />
-      <entry key="M15" value="86.88052127338781" />
-      <entry key="M30" value="166.29134984412403" />
-      <entry key="H1" value="256.00242246539676" />
-      <entry key="H2" value="341.7210971297055" />
-      <entry key="H4" value="413.3410557575857" />
-      <entry key="D1" value="504.4649397132002" />
-      <entry key="W1" value="524.5028497452464" />
+      <entry key="MS100" value="1.0000017393777023" />
+      <entry key="MS500" value="1.122675508933824" />
+      <entry key="S2" value="2.2975661296836076" />
+      <entry key="S5" value="4.016440434201813" />
+      <entry key="S10" value="5.442856143074143" />
+      <entry key="S30" value="6.969729286849826" />
+      <entry key="S60" value="7.458257694671838" />
+      <entry key="M2" value="7.77066238677639" />
+      <entry key="M5" value="11.715540708962044" />
+      <entry key="M10" value="30.13873304168914" />
+      <entry key="M15" value="54.6913388616388" />
+      <entry key="M30" value="133.33313221497926" />
+      <entry key="H1" value="251.17399866150745" />
+      <entry key="H2" value="377.43818084473395" />
+      <entry key="H4" value="484.93860355416757" />
+      <entry key="D1" value="622.346791092024" />
+      <entry key="W1" value="652.6967247434263" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.9953829863412447E-102" />
-      <entry key="S2" value="3.7584308672258744E-26" />
-      <entry key="S5" value="6.76087064159641E-11" />
-      <entry key="S10" value="8.222451362943054E-6" />
-      <entry key="S30" value="0.020183683981043057" />
-      <entry key="S60" value="0.14206952137007503" />
-      <entry key="M2" value="0.3773988051108895" />
-      <entry key="M5" value="0.7238265414871282" />
-      <entry key="M10" value="1.039429508448639" />
-      <entry key="M15" value="1.2388033030205146" />
-      <entry key="M30" value="1.5376822664830367" />
-      <entry key="H1" value="1.7430216582274105" />
-      <entry key="H2" value="1.8642231012479102" />
-      <entry key="H4" value="1.9301735637416086" />
-      <entry key="D1" value="1.9880826330325372" />
-      <entry key="W1" value="1.9982905302190141" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.6729319281577116E-211" />
+      <entry key="S5" value="7.376252618794686E-85" />
+      <entry key="S10" value="8.58851129055245E-43" />
+      <entry key="S30" value="9.505448874319163E-15" />
+      <entry key="S60" value="9.749590211627971E-8" />
+      <entry key="M2" value="3.1234611408919276E-4" />
+      <entry key="M5" value="0.04132208122105185" />
+      <entry key="M10" value="0.24958326927262234" />
+      <entry key="M15" value="0.5059566783882296" />
+      <entry key="M30" value="1.1451680286410488" />
+      <entry key="H1" value="1.817212023511749" />
+      <entry key="H2" value="2.323179585681871" />
+      <entry key="H4" value="2.6366730032191574" />
+      <entry key="D1" value="2.9356306464087636" />
+      <entry key="W1" value="2.990705933692176" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.010834177896321288" />
-      <entry key="MS500" value="0.5135968866494519" />
-      <entry key="S2" value="1.614757864721271" />
-      <entry key="S5" value="2.284039755950474" />
-      <entry key="S10" value="2.61258922587599" />
-      <entry key="S30" value="3.255075539807454" />
-      <entry key="S60" value="5.005003142149228" />
-      <entry key="M2" value="9.694429715088708" />
-      <entry key="M5" value="24.17632274425567" />
-      <entry key="M10" value="55.18334052617764" />
-      <entry key="M15" value="88.0966090288648" />
-      <entry key="M30" value="167.81002130009662" />
-      <entry key="H1" value="257.73159745867497" />
-      <entry key="H2" value="343.57628427331565" />
-      <entry key="H4" value="415.26582261134985" />
-      <entry key="D1" value="506.45193352716285" />
-      <entry key="W1" value="526.5009788644155" />
+      <entry key="MS100" value="0.8766065400740073" />
+      <entry key="MS500" value="1.0736222570057528" />
+      <entry key="S2" value="2.230501577052497" />
+      <entry key="S5" value="3.9592405353425226" />
+      <entry key="S10" value="5.400739650970315" />
+      <entry key="S30" value="6.950658551458029" />
+      <entry key="S60" value="7.447900647000805" />
+      <entry key="M2" value="7.765383603002542" />
+      <entry key="M5" value="11.74892886635125" />
+      <entry key="M10" value="30.37258123649053" />
+      <entry key="M15" value="55.17807372767468" />
+      <entry key="M30" value="134.45741730071308" />
+      <entry key="H1" value="252.97359428207693" />
+      <entry key="H2" value="379.7489940778604" />
+      <entry key="H4" value="487.56763660412173" />
+      <entry key="D1" value="625.2808465346257" />
+      <entry key="W1" value="655.6871962668627" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -190,7 +193,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795924608527</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="press 1 to place using dellacherie">
+      <option name="closed" value="true" />
+      <created>1795925517062</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795925517062</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -200,6 +211,7 @@
     <MESSAGE value="Merge pull request #4 from Andy4938/move-gen-t-piece&#10;&#10;move gen with dedupe" />
     <MESSAGE value="small fix in game" />
     <MESSAGE value="dellacherie implemented with tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="dellacherie implemented with tests" />
+    <MESSAGE value="press 1 to place using dellacherie" />
+    <option name="LAST_COMMIT_MESSAGE" value="press 1 to place using dellacherie" />
   </component>
 </project>

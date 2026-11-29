@@ -33,7 +33,7 @@ class Renderer:
         self._draw_matrix(board)
         if tetris.mode == 'sprint' or 0 == 0:
             self._display_stats(tetris)
-        if tetris.mode == 'versus':
+        if tetris.mode in ('versus', 'bot'):
             self._draw_garbage_bar(tetris, board)
         if not tetris.reset_animation_done:
             self._new_game(tetris)

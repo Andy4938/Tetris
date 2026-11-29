@@ -56,8 +56,12 @@ class Game:
         self.apply_input('hd')
 
     def place_dellacherie(self):
+        if self.locked_out or self.resetting:
+            return
         self.mg.generate(self.current.type)
         placement = choose_placement(self.board.matrix, self.mg.final_states)
+        if placement is None:
+            return
         path = self.mg.path(placement)
         for input in reversed(path):
             self.apply_input(input)
@@ -137,6 +141,14 @@ class Game:
             self.hold_piece()
         elif action == 'hd':
             self.hard_drop()
+
+    def dellacherie_bot(self, pps):
+        last_placement = pygame.time.get_ticks()
+        while not self.locked_out:
+            if pygame.time.get_ticks() - last_placement > 1000 / pps:
+                self.place_dellacherie()
+                last_placement = pygame.time.get_ticks()
+
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
@@ -257,7 +269,7 @@ class Game:
 
     def handle_garbage(self):
         attack = self.last_attack
-        while attack > 0 and self.player > 1:
+        while attack > 0: # and self.player > 1:
             if self.garbage:
                 if attack > self.garbage[0]:
                     attack -= self.garbage.pop(0)

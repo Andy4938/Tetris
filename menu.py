@@ -21,6 +21,7 @@ class Menu:
         self.options = [
             ('Sprint', 'sprint', True),
             ('Versus', 'versus', True),
+            ('Versus Bot', 'bot', True),
             ('Controls', 'controls', True),
             ('Quit', 'quit', True)
         ]
@@ -29,7 +30,7 @@ class Menu:
         self.panel_w = 420
         self.option_h = 80
         self.panel_x = self.w / 2 - self.panel_w / 2
-        self.panel_y = self.h / 2 - 40
+        self.panel_y = self.h / 2 - 120
 
     def handle_event(self, event):
         # returns the action of the chosen option, or None
@@ -86,7 +87,7 @@ class Menu:
         spacing = 8
         total_w = sum(letter.get_width() for letter in letters) + spacing * (len(letters) - 1)
         x = self.w / 2 - total_w / 2
-        y = self.h / 5
+        y = self.h / 5 - 80
         for letter in letters:
             shadow = letter.copy()
             shadow.fill((0, 0, 0, 255), special_flags=pygame.BLEND_RGBA_MIN)
