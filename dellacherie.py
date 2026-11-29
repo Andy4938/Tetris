@@ -96,10 +96,11 @@ def score(matrix, state):
     return sum(WEIGHTS[feature] * value for feature, value in features.items())
 
 def choose_placement(matrix, states):
-    best_score = None
+    best_score = score(matrix, states[0])
     best_state = states[0]
     for state in states[1:]:
         current_score = score(matrix, state)
         if best_score is None or current_score > best_score:
             best_score = current_score
             best_state = state
+    return best_state

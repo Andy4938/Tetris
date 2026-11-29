@@ -5,6 +5,7 @@ from keybinds import Keybinds
 import random
 from math import log
 from movegen import Movegen
+from dellacherie import choose_placement
 
 class Game:
     SPINS = ['', 'Single', 'Double', 'Triple', 'Tetris']
@@ -49,6 +50,14 @@ class Game:
     def place_random(self):
         self.mg.generate(self.current.type)
         placement = self.mg.final_states[random.randint(0, len(self.mg.final_states) - 1)]
+        path = self.mg.path(placement)
+        for input in reversed(path):
+            self.apply_input(input)
+        self.apply_input('hd')
+
+    def place_dellacherie(self):
+        self.mg.generate(self.current.type)
+        placement = choose_placement(self.board.matrix, self.mg.final_states)
         path = self.mg.path(placement)
         for input in reversed(path):
             self.apply_input(input)
@@ -138,6 +147,8 @@ class Game:
                     self.mg.generate(self.current.type)
                 if event.key == pygame.K_q:
                     self.place_random()
+                if event.key == pygame.K_1:
+                    self.place_dellacherie()
                 if event.key == self.KEYBINDS['hold']:
                     self.key_presses += 1
                     self.hold_piece()
