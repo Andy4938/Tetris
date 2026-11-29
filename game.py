@@ -56,7 +56,7 @@ class Game:
         self.apply_input('hd')
 
     def place_dellacherie(self):
-        if self.locked_out or self.resetting:
+        if self.locked_out or self.resetting or (self.mode == 'bot' and self.opponent.locked_out):
             return
         self.mg.generate(self.current.type)
         placement = choose_placement(self.board.matrix, self.mg.final_states)
@@ -124,7 +124,8 @@ class Game:
         else:
             self.combo = 0
             self.last_attack = 0
-        self.handle_garbage()
+        if self.mode != 'sprint':
+            self.handle_garbage()
         self.locked_out = self.current.test_lockout(self, self.board.matrix)
         # self.mg.generate(self.current.type)
         if self.locked_out:
@@ -141,13 +142,6 @@ class Game:
             self.hold_piece()
         elif action == 'hd':
             self.hard_drop()
-
-    def dellacherie_bot(self, pps):
-        last_placement = pygame.time.get_ticks()
-        while not self.locked_out:
-            if pygame.time.get_ticks() - last_placement > 1000 / pps:
-                self.place_dellacherie()
-                last_placement = pygame.time.get_ticks()
 
 
     def handle_event(self, event):

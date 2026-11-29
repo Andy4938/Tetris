@@ -18,7 +18,7 @@ mode = None
 menu = Menu(screen, WINDOW_W, WINDOW_H)
 keybinds = Keybinds()
 controls = ControlsScreen(screen, WINDOW_W, WINDOW_H, keybinds)
-BOT_PPS = 5
+BOT_PPS = 600
 
 def start_game(mode):
     # builds fresh games, renderers and input handlers for the chosen mode
@@ -36,7 +36,7 @@ def start_game(mode):
     renderers = [Renderer(screen, WINDOW_W, WINDOW_H) for _ in games]
     input_handlers = []
     for game in games:
-        if mode == 'bot' and game.player == 2:
+        if mode == 'sprint' or (mode == 'bot' and game.player == 2):
             input_handlers.append(BotController(BOT_PPS))
         else:
             handling = keybinds.get_handling(game.player)
