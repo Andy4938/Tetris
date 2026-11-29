@@ -4,28 +4,134 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="added dedupe to movegen and o piece no longer checks rotations. Can place random pieces.">
+    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="small fix in game">
+      <change afterPath="$PROJECT_DIR$/dellacherie.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_dellacherie.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/j_movegen.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/render.py" beforeDir="false" afterPath="$PROJECT_DIR$/render.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test_j_movegen.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="25" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Andy4938&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Andy4938/Tetris.git&quot;,
+    &quot;accountId&quot;: &quot;38fa06f1-0158-47db-8c4a-37ee26e1782b&quot;
+  }
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000018538156512" />
+      <entry key="S2" value="1.0427770885840313" />
+      <entry key="S5" value="1.4112446710787907" />
+      <entry key="S10" value="2.1788071456395026" />
+      <entry key="S30" value="6.543410234938665" />
+      <entry key="S60" value="13.529997034698505" />
+      <entry key="M2" value="25.434827856169306" />
+      <entry key="M5" value="52.81882354772206" />
+      <entry key="M10" value="90.98462728911052" />
+      <entry key="M15" value="123.94022041601848" />
+      <entry key="M30" value="191.33527186191856" />
+      <entry key="H1" value="259.24750576697306" />
+      <entry key="H2" value="324.7709683307277" />
+      <entry key="H4" value="381.42765469865304" />
+      <entry key="D1" value="454.90669118796785" />
+      <entry key="W1" value="471.16133170625386" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.051378592780069E-103" />
+      <entry key="S2" value="2.1281951776687262E-26" />
+      <entry key="S5" value="5.385234035188667E-11" />
+      <entry key="S10" value="7.338415384256105E-6" />
+      <entry key="S30" value="0.019432742546521373" />
+      <entry key="S60" value="0.13940137211132955" />
+      <entry key="M2" value="0.37336493154999095" />
+      <entry key="M5" value="0.6743003881923635" />
+      <entry key="M10" value="0.8211579556896248" />
+      <entry key="M15" value="0.876902153390053" />
+      <entry key="M30" value="0.9364305384757879" />
+      <entry key="H1" value="0.9676934114045561" />
+      <entry key="H2" value="0.9837140902744842" />
+      <entry key="H4" value="0.9918236185302728" />
+      <entry key="D1" value="0.9986326038380483" />
+      <entry key="W1" value="0.9998045431183008" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.03467404600212016" />
+      <entry key="MS500" value="0.5105078807413784" />
+      <entry key="S2" value="0.8874373801412235" />
+      <entry key="S5" value="1.340397968075598" />
+      <entry key="S10" value="2.1283051412605802" />
+      <entry key="S30" value="6.515147014202628" />
+      <entry key="S60" value="13.628278163500298" />
+      <entry key="M2" value="25.775083145819384" />
+      <entry key="M5" value="53.468519493403555" />
+      <entry key="M10" value="91.78386741826738" />
+      <entry key="M15" value="124.79635114210406" />
+      <entry key="M30" value="192.2548548250915" />
+      <entry key="H1" value="260.2034645340113" />
+      <entry key="H2" value="325.7471791002238" />
+      <entry key="H4" value="382.41501685265047" />
+      <entry key="D1" value="455.90442810099216" />
+      <entry key="W1" value="472.1610035230488" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MD4GhyVv1S8PTqH7kinoGcDcdM" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Python.game.executor": "Run",
     "Python.main.executor": "Run",
+    "Python.test_dellacherie.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
-    "node.js.selected.package.tslint": "(autodetect)"
+    "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
   }
 }]]></component>
   <component name="RunManager">
@@ -54,7 +160,38 @@
       <method v="2" />
     </configuration>
   </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-821f704e66d9-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.9437.214" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
+    <task id="LOCAL-00001" summary="small fix in game">
+      <option name="closed" value="true" />
+      <created>1794772034812</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1794772034812</updated>
+    </task>
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="small fix in game" />
+      <created>1794871711626</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794871711626</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Merge pull request #4 from Andy4938/move-gen-t-piece&#10;&#10;move gen with dedupe" />
+    <MESSAGE value="small fix in game" />
+    <option name="LAST_COMMIT_MESSAGE" value="small fix in game" />
   </component>
 </project>
