@@ -59,10 +59,16 @@ class Game:
         if self.locked_out or self.resetting or (self.mode == 'bot' and self.opponent.locked_out):
             return
         self.mg.generate(self.current.type)
+        if not self.hold and self.current.type != self.queue.pieces[self.queue_pos]:
+            self.mg.generate(self.queue.pieces[self.queue_pos], True)
+        elif self.hold.type != self.current.type:
+            self.mg.generate(self.hold.type, True)
         placement = choose_placement(self.board.matrix, self.mg.final_states)
         if placement is None:
             return
         path = self.mg.path(placement)
+        if self.current.type != placement.type:
+            self.apply_input('hold')
         for input in reversed(path):
             self.apply_input(input)
         self.apply_input('hd')

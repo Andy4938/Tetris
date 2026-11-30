@@ -18,7 +18,7 @@ mode = None
 menu = Menu(screen, WINDOW_W, WINDOW_H)
 keybinds = Keybinds()
 controls = ControlsScreen(screen, WINDOW_W, WINDOW_H, keybinds)
-BOT_PPS = 600
+BOT_PPS = 10
 
 def start_game(mode):
     # builds fresh games, renderers and input handlers for the chosen mode

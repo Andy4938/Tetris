@@ -10,9 +10,9 @@ class Movegen:
         self.final_states = []
         self.previous = {}
 
-    def generate(self, piece_type):
+    def generate(self, piece_type, hold=False):
         state = PieceState(piece_type, x=4 if piece_type == 'o' else 3)
-        self.search(state)
+        self.search(state, hold)
         # print(self.final_states)
         # for state in self.final_states:
         #     if state.spin in ('mini', 't-spin'):
@@ -48,10 +48,12 @@ class Movegen:
         return frozenset((index % dimension + state.x, index // dimension + state.y)
                          for index, mino in enumerate(my_map) if mino)
 
-    def search(self, spawn):
+    def search(self, spawn, hold=False):
         self.states = []
-        self.final_states = []
-        self.previous = {spawn: None}
+        if not hold:
+            self.final_states = []
+            self.previous = {}
+        self.previous[spawn] = None
         queue = deque([spawn])
         seen = set()
         inputs = ['right', 'left', 'sd'] if spawn.type == 'o' else Movegen.INPUTS
