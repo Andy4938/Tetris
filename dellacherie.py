@@ -2,13 +2,16 @@ from math import sqrt
 from piece import Piece
 
 ROWS, COLS = 40, 10
-WEIGHTS = {
-    'landing_height': -1,
-    'eroded_cells': 1,
-    'row_transitions': -1,
-    'column_transitions': -1,
-    'holes': -4,
-    'wells': -1,
+SPRINT_WEIGHTS = {
+    'landing_height': -6.500158825082766,
+    'eroded_cells': 3.4181268101392694,
+    'row_transitions': -3.2178882868487753,
+    'column_transitions': -9.348695305445199,
+    'holes': -30.899265427351652,
+    'wells': -5.3855972247263626,
+    'skim': -50,
+    'force 9-0': -50
+    # 'tetris': 100
 }
 
 def piece_cells(state): # returns the coordinates of the 4 occupied cells
@@ -28,7 +31,9 @@ def calculate_features(matrix, state):
     landing_height = (ROWS - lowest) + (lowest - highest) / 2
 
     # eroded cells (cleared lines * numbers of cells in cleared lines)
+    # skim (if line clear is not a tetris)
     cleared_lines = set()
+    skim = 0
     for y in range(ROWS):
         if all(board[y]):
             cleared_lines.add(y)
@@ -37,6 +42,8 @@ def calculate_features(matrix, state):
         if y in cleared_lines:
             cleared_cells += 1
     eroded_cells = len(cleared_lines) * cleared_cells
+    if 0 < len(cleared_lines) < 4:
+        skim = 1
 
     # delete the cleared rows off the board
     if cleared_lines:
@@ -56,10 +63,10 @@ def calculate_features(matrix, state):
         row_transitions += not previous # right edge is filled
 
     # column transitions (number of times a column goes from filled to empty)
-    # holes (number of empty cells with a filled cell above it)
+    # holes (number of empty cells surrounded by filled cells on its edges)
     # and cumulative wells (sum of well runs; 3-high well adds 1 + 2 + 3 to sum)
     column_transitions = holes = wells = 0
-    for x in range(COLS):
+    for x in range(COLS - 1):
         previous = False
         hole = False
         run = 0
@@ -69,19 +76,27 @@ def calculate_features(matrix, state):
                 column_transitions += 1
                 if current:
                     hole = True
-                elif hole:
-                    holes += 1
+                # elif hole:
+                    # holes += 1
             previous = current
 
             if (not current and (x == 0 or board[y][x - 1] is not None)
-                    and (x == COLS - 1 or board[y][x + 1] is not None)):
+                    and (x == COLS - 2 or board[y][x + 1] is not None)):
                 run += 1
                 wells += run
+                if hole:
+                    holes += 1
             else:
                 run = 0
 
         column_transitions += not previous # floor counts as filled
 
+    # force 9-0 (penalizes other pieces getting placed in right column)
+    force_90 = 0
+    if len(cleared_lines) < 4:
+        for x, _ in cells:
+            if x == 9:
+                force_90 = 1
     return {
         'landing_height': landing_height,
         'eroded_cells': eroded_cells,
@@ -89,11 +104,13 @@ def calculate_features(matrix, state):
         'column_transitions': column_transitions,
         'holes': holes,
         'wells': wells,
+        'skim': skim,
+        'force 9-0': force_90
     }
 
 def score(matrix, state):
     features = calculate_features(matrix, state)
-    return sum(WEIGHTS[feature] * value for feature, value in features.items())
+    return sum(SPRINT_WEIGHTS[feature] * value for feature, value in features.items())
 
 def choose_placement(matrix, states):
     best_score = score(matrix, states[0])

@@ -68,8 +68,10 @@ class Game:
             return
         path = self.mg.path(placement)
         if self.current.type != placement.type:
+            self.key_presses += 1
             self.apply_input('hold')
         for input in reversed(path):
+            self.key_presses += 1
             self.apply_input(input)
         self.apply_input('hd')
 
