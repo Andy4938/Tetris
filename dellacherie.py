@@ -10,7 +10,7 @@ SPRINT_WEIGHTS = {
     'column_transitions': -12.348695305445199,
     'holes': -2000,
     'wells': -9.3855972247263626,
-    'skim': -100,
+    'skim': -500,
     'force_9-0': -100,
     'finish_sprint:': 300,
     'top_out': -10000,
@@ -25,11 +25,11 @@ VS_WEIGHTS = {
     'column_transitions': -12.348695305445199,
     'holes': -100,
     'wells': -9.3855972247263626,
-    'skim': -30,
+    'skim': -100,
     'force_9-0': 0,
     'finish_sprint:': 0,
     'top_out': -10000,
-    'atk': 50
+    'atk': 500
 }
 
 def attack_for(lines, spin, combo, b2b, perfect_clear):
@@ -120,7 +120,7 @@ def calculate_features(matrix, lines, mode, pieces, state):
     landing_height = (ROWS - lowest) + (lowest - highest) / 2
 
     # eroded cells (cleared lines * numbers of cells in cleared lines)
-    # skim (if line clear is not a tetris)
+    # skim (if line clear is not a tetris or spin)
     cleared_lines = set()
     skim = 0
     for y in range(ROWS):
@@ -131,7 +131,7 @@ def calculate_features(matrix, lines, mode, pieces, state):
         if y in cleared_lines:
             cleared_cells += 1
     eroded_cells = len(cleared_lines) * cleared_cells
-    if 0 < len(cleared_lines) < 4:
+    if 0 < len(cleared_lines) < 4 and state.spin == 'None':
         skim = 1
 
     # delete the cleared rows off the board
@@ -203,7 +203,7 @@ def apply_placement(matrix, state, weights, lines, mode, next_piece, combo=0, b2
 
     cleared = {y for y in range(ROWS) if all(board[y])}
     eroded_cells = len(cleared) * sum(1 for _, y in cells if y in cleared)
-    skim = 1 if 0 < len(cleared) < 4 else 0
+    skim = 1 if 0 < len(cleared) < 4 and state.spin == 'None' else 0  # spins aren't skims
     for y in sorted(cleared):
         board.pop(y)
         board.insert(0, [None] * COLS)

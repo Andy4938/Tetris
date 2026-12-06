@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="bot now has beam search and different weights for vs">
+    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="on top out, opponent loses control after next piece placement">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/render.py" beforeDir="false" afterPath="$PROJECT_DIR$/render.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dellacherie.py" beforeDir="false" afterPath="$PROJECT_DIR$/dellacherie.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,61 +44,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000244710757131" />
-      <entry key="MS500" value="1.3607515270152186" />
-      <entry key="S2" value="3.153376229856217" />
-      <entry key="S5" value="4.526105373450198" />
-      <entry key="S10" value="5.4610531935366815" />
-      <entry key="S30" value="9.032871969097322" />
-      <entry key="S60" value="15.610616231744094" />
-      <entry key="M2" value="26.253718412189503" />
-      <entry key="M5" value="42.28198690401027" />
-      <entry key="M10" value="52.74698738150862" />
-      <entry key="M15" value="59.19555829458641" />
-      <entry key="M30" value="75.92740751620528" />
-      <entry key="H1" value="122.07757436730988" />
-      <entry key="H2" value="252.38168300582797" />
-      <entry key="H4" value="507.85896978307693" />
-      <entry key="D1" value="1201.2407564760779" />
-      <entry key="W1" value="1433.0117292456168" />
+      <entry key="MS100" value="1.1571266718152284" />
+      <entry key="MS500" value="1.6906372240719283" />
+      <entry key="S2" value="1.911617206242533" />
+      <entry key="S5" value="1.9668117232485485" />
+      <entry key="S10" value="2.1191102764626266" />
+      <entry key="S30" value="3.697861482744166" />
+      <entry key="S60" value="5.20326549647296" />
+      <entry key="M2" value="6.848121597373565" />
+      <entry key="M5" value="15.300163846640187" />
+      <entry key="M10" value="32.37686199107495" />
+      <entry key="M15" value="45.59183845485592" />
+      <entry key="M30" value="72.90838132881842" />
+      <entry key="H1" value="123.78046020081055" />
+      <entry key="H2" value="253.33188358325975" />
+      <entry key="H4" value="508.64442872479833" />
+      <entry key="D1" value="1216.6310956883506" />
+      <entry key="W1" value="1456.3710152484696" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="3.4272618255048296E-236" />
-      <entry key="S10" value="2.6528547866250566E-118" />
-      <entry key="S30" value="1.2802955966578344E-39" />
-      <entry key="S60" value="7.208774975221605E-20" />
-      <entry key="M2" value="5.819384010488517E-10" />
-      <entry key="M5" value="5.271082994269548E-4" />
-      <entry key="M10" value="0.05126953742085385" />
-      <entry key="M15" value="0.23599042937186823" />
-      <entry key="M30" value="1.094901642784611" />
-      <entry key="H1" value="2.458271310781082" />
-      <entry key="H2" value="4.077903251186363" />
-      <entry key="H4" value="5.9611882783874055" />
-      <entry key="D1" value="9.704818550446848" />
-      <entry key="W1" value="10.797893140171245" />
+      <entry key="S5" value="6.869200067086858E-296" />
+      <entry key="S10" value="3.755717510000642E-148" />
+      <entry key="S30" value="1.43759559092635E-49" />
+      <entry key="S60" value="7.6387924330869135E-25" />
+      <entry key="M2" value="1.8943430829512804E-12" />
+      <entry key="M5" value="5.3325201151437746E-5" />
+      <entry key="M10" value="0.016307062024328658" />
+      <entry key="M15" value="0.10996098119699807" />
+      <entry key="M30" value="0.7473898840947036" />
+      <entry key="H1" value="2.0310277945746633" />
+      <entry key="H2" value="3.7066360464455306" />
+      <entry key="H4" value="5.683349347271792" />
+      <entry key="D1" value="9.627924414279756" />
+      <entry key="W1" value="10.785629305921882" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.001926329798534771" />
-      <entry key="MS500" value="0.4867798290192515" />
-      <entry key="S2" value="2.557887754141558" />
-      <entry key="S5" value="4.188231324492115" />
-      <entry key="S10" value="5.264806771630574" />
-      <entry key="S30" value="8.949946731875546" />
-      <entry key="S60" value="15.549419701606" />
-      <entry key="M2" value="26.203789961543205" />
-      <entry key="M5" value="42.25055534619069" />
-      <entry key="M10" value="52.77838484849732" />
-      <entry key="M15" value="59.416606209103215" />
-      <entry key="M30" value="77.01215740997831" />
-      <entry key="H1" value="124.52683880487338" />
-      <entry key="H2" value="256.45019120221036" />
-      <entry key="H4" value="513.8110981822172" />
-      <entry key="D1" value="1210.94221205875" />
-      <entry key="W1" value="1443.8090559426967" />
+      <entry key="MS100" value="1.099242366697922" />
+      <entry key="MS500" value="1.6714718892532685" />
+      <entry key="S2" value="1.9060401755073055" />
+      <entry key="S5" value="1.964500135102156" />
+      <entry key="S10" value="2.1177985095325993" />
+      <entry key="S30" value="3.6968615558339653" />
+      <entry key="S60" value="5.202496717757118" />
+      <entry key="M2" value="6.847461910116248" />
+      <entry key="M5" value="15.296727499221706" />
+      <entry key="M10" value="32.386698167625816" />
+      <entry key="M15" value="45.694729576877776" />
+      <entry key="M30" value="73.6487834740442" />
+      <entry key="H1" value="125.8040161774283" />
+      <entry key="H2" value="257.02996442161566" />
+      <entry key="H4" value="514.3191326072676" />
+      <entry key="D1" value="1226.2556824595658" />
+      <entry key="W1" value="1467.156078565596" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -237,7 +236,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796517685190</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="on top out, opponent loses control after next piece placement">
+      <option name="closed" value="true" />
+      <created>1796585204026</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796585204026</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -253,6 +260,7 @@
     <MESSAGE value="bot can now use hold" />
     <MESSAGE value="bot 9-0 stacks and skimming is heavily penalized" />
     <MESSAGE value="bot now has beam search and different weights for vs" />
-    <option name="LAST_COMMIT_MESSAGE" value="bot now has beam search and different weights for vs" />
+    <MESSAGE value="on top out, opponent loses control after next piece placement" />
+    <option name="LAST_COMMIT_MESSAGE" value="on top out, opponent loses control after next piece placement" />
   </component>
 </project>
