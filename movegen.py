@@ -6,28 +6,22 @@ class Movegen:
     INPUTS = ['right', 'left', 'cw', 'ccw', '180', 'sd']
     def __init__(self, matrix):
         self.matrix = matrix
-        self.states = []
         self.final_states = []
         self.previous = {}
 
-    def generate(self, piece_type, hold=False):
+    def generate(self, piece_type):
         state = PieceState(piece_type, x=4 if piece_type == 'o' else 3)
-        self.search(state, hold)
-        # print(self.final_states)
-        # for state in self.final_states:
-        #     if state.spin in ('mini', 't-spin'):
-        #         print(f'{state}, {'mini' or 't-spin' in state}')
-        # print(len(self.final_states), len(set(self.final_states)))
+        self.search(state)
+        return self.final_states
 
     def path(self, state):
-        if not state.spin:
+        if state.spin == 'None':
             current = PieceState(state.type, x=state.x, y=state.y, rotation=state.rotation, spin='None')
             current.spin = 't-spin'
             if current not in self.previous:
                 current.spin = 'mini'
                 if current not in self.previous:
                     current.spin = 'None'
-            print(current)
         else:
             current = state
         path = []
@@ -48,12 +42,9 @@ class Movegen:
         return frozenset((index % dimension + state.x, index // dimension + state.y)
                          for index, mino in enumerate(my_map) if mino)
 
-    def search(self, spawn, hold=False):
-        self.states = []
-        if not hold:
-            self.final_states = []
-            self.previous = {}
-        self.previous[spawn] = None
+    def search(self, spawn):
+        self.final_states = []
+        self.previous = {spawn: None}
         queue = deque([spawn])
         seen = set()
         inputs = ['right', 'left', 'sd'] if spawn.type == 'o' else Movegen.INPUTS
@@ -69,7 +60,6 @@ class Movegen:
                 if nxt is not None and nxt not in self.previous:
                     self.previous[nxt] = (state, move)
                     queue.append(nxt)
-                    self.states.append(state)
 
     def _check_final_state(self, state):
         my_map = Piece.MINO_MAPS[state.type][state.rotation]
@@ -180,3 +170,10 @@ class PieceState:
         dy -= 1
         return PieceState(self.type, self.x, self.y + dy, self.rotation, self.spin if dy == 0 else 'None')
 
+def generate(matrix, piece_type):      # the module-level function
+    return Movegen(matrix).generate(piece_type)
+
+def find_path(matrix, state): # extra movegen to generate paths
+    mg = Movegen(matrix)
+    mg.generate(state.type)
+    return mg.path(state)

@@ -4,11 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="">
+    <list default="true" id="6f61b21d-9f89-4a76-a3dd-1ef838dcf83e" name="Changes" comment="bot 9-0 stacks and skimming is heavily penalized">
+      <change beforePath="$PROJECT_DIR$/.idea/dictionaries/project.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dictionaries/project.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bot.py" beforeDir="false" afterPath="$PROJECT_DIR$/bot.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dellacherie.py" beforeDir="false" afterPath="$PROJECT_DIR$/dellacherie.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/game.py" beforeDir="false" afterPath="$PROJECT_DIR$/game.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/keybinds.json" beforeDir="false" afterPath="$PROJECT_DIR$/keybinds.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/movegen.py" beforeDir="false" afterPath="$PROJECT_DIR$/movegen.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/render.py" beforeDir="false" afterPath="$PROJECT_DIR$/render.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,61 +51,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0314674107800537" />
-      <entry key="MS500" value="1.5633027897492824" />
-      <entry key="S2" value="3.483514397518121" />
-      <entry key="S5" value="5.4503281755334445" />
-      <entry key="S10" value="6.547371370491546" />
-      <entry key="S30" value="7.610057171578159" />
-      <entry key="S60" value="9.910896168397121" />
-      <entry key="M2" value="18.247875337696637" />
-      <entry key="M5" value="39.61126033341943" />
-      <entry key="M10" value="60.755782331168774" />
-      <entry key="M15" value="73.4535014401253" />
-      <entry key="M30" value="100.53288425061186" />
-      <entry key="H1" value="166.21672690709846" />
-      <entry key="H2" value="308.7641904562891" />
-      <entry key="H4" value="495.1042425375958" />
-      <entry key="D1" value="811.1508628583975" />
-      <entry key="W1" value="891.5756471322092" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000000000058" />
+      <entry key="S60" value="1.0000001735752726" />
+      <entry key="M2" value="1.0011438537904027" />
+      <entry key="M5" value="1.309352869252527" />
+      <entry key="M10" value="3.699589893811101" />
+      <entry key="M15" value="7.402783252045024" />
+      <entry key="M30" value="21.87094659855024" />
+      <entry key="H1" value="68.81890246254368" />
+      <entry key="H2" value="201.7773813992834" />
+      <entry key="H4" value="458.3875449814347" />
+      <entry key="D1" value="1143.7863510539717" />
+      <entry key="W1" value="1370.960451381722" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.743600830492818E-154" />
-      <entry key="S5" value="4.259080159880041E-62" />
-      <entry key="S10" value="2.0637539000278175E-31" />
-      <entry key="S30" value="5.909525835612962E-11" />
-      <entry key="S60" value="7.687344037841011E-6" />
-      <entry key="M2" value="0.0027726060011911157" />
-      <entry key="M5" value="0.09487575907102899" />
-      <entry key="M10" value="0.30802027877920185" />
-      <entry key="M15" value="0.4562345915150563" />
-      <entry key="M30" value="0.694619486391593" />
-      <entry key="H1" value="1.0575479646501793" />
-      <entry key="H2" value="1.7433051252317584" />
-      <entry key="H4" value="2.534530200091855" />
-      <entry key="D1" value="3.6880134248993293" />
-      <entry key="W1" value="3.9534023334312547" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="2.3108842441571455E-200" />
+      <entry key="S10" value="2.1783563798211138E-100" />
+      <entry key="S30" value="1.1988975420116008E-33" />
+      <entry key="S60" value="6.975853928196747E-17" />
+      <entry key="M2" value="1.8102767386356356E-8" />
+      <entry key="M5" value="0.002084716655427905" />
+      <entry key="M10" value="0.1019607426181634" />
+      <entry key="M15" value="0.37320156051373066" />
+      <entry key="M30" value="1.3768912425037845" />
+      <entry key="H1" value="2.756716323741732" />
+      <entry key="H2" value="4.318352104800069" />
+      <entry key="H4" value="6.1344185589541125" />
+      <entry key="D1" value="9.75126249887425" />
+      <entry key="W1" value="10.805260191293378" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0032618801897595" />
-      <entry key="MS500" value="1.5546518713244244" />
-      <entry key="S2" value="3.47840156872054" />
-      <entry key="S5" value="5.446970140049424" />
-      <entry key="S10" value="6.54531381811467" />
-      <entry key="S30" value="7.606426022001807" />
-      <entry key="S60" value="9.894041828212996" />
-      <entry key="M2" value="18.219229799083497" />
-      <entry key="M5" value="39.675245816555815" />
-      <entry key="M10" value="61.040998905588445" />
-      <entry key="M15" value="73.89176832550555" />
-      <entry key="M30" value="101.2151303292234" />
-      <entry key="H1" value="167.26343567517628" />
-      <entry key="H2" value="310.49728283801795" />
-      <entry key="H4" value="497.63071131934674" />
-      <entry key="D1" value="814.8367369673994" />
-      <entry key="W1" value="895.528715667479" />
+      <entry key="MS100" value="5.247275612410522E-6" />
+      <entry key="MS500" value="0.08789957499456996" />
+      <entry key="S2" value="0.5444985076680532" />
+      <entry key="S5" value="0.7841491526960163" />
+      <entry key="S10" value="0.8855219662413893" />
+      <entry key="S30" value="0.9602841918457888" />
+      <entry key="S60" value="0.9799410854854181" />
+      <entry key="M2" value="0.9910619107808072" />
+      <entry key="M5" value="1.3072306453452616" />
+      <entry key="M10" value="3.798649087855175" />
+      <entry key="M15" value="7.773001282274925" />
+      <entry key="M30" value="23.24381617815336" />
+      <entry key="H1" value="71.56954486321797" />
+      <entry key="H2" value="206.08771669445338" />
+      <entry key="H4" value="464.51358688999056" />
+      <entry key="D1" value="1153.5343895732458" />
+      <entry key="W1" value="1381.7651668333842" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -222,7 +227,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796079193947</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="bot 9-0 stacks and skimming is heavily penalized">
+      <option name="closed" value="true" />
+      <created>1796108610466</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796108610466</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -236,6 +249,7 @@
     <MESSAGE value="the bot plays!!!" />
     <MESSAGE value="h" />
     <MESSAGE value="bot can now use hold" />
-    <option name="LAST_COMMIT_MESSAGE" value="bot can now use hold" />
+    <MESSAGE value="bot 9-0 stacks and skimming is heavily penalized" />
+    <option name="LAST_COMMIT_MESSAGE" value="bot 9-0 stacks and skimming is heavily penalized" />
   </component>
 </project>

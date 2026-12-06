@@ -82,7 +82,7 @@ class Renderer:
         Piece(hold).draw(self.screen, self.assets.skin, board.x - x_offset,  board.y + y_offset)
 
     def _draw_queue_box(self, game, board):
-        x_offset = 15 if game.mode == 'versus' else 0
+        x_offset = 15 if game.mode in ('versus', 'bot') else 0
         q_start_x = board.x + board.w + board.border_thickness / 2 + x_offset
         pygame.draw.rect(self.screen, board.border_color, (q_start_x, board.y - board.thickness, board.w / 2 + board.border_thickness,
                                            board.h * 0.81 + board.border_thickness * 2))
@@ -107,7 +107,7 @@ class Renderer:
             offset = 18.5 if piece == 'i' else 47 if  piece == 'o' else 34
             # factor = 2 if piece == 'i' else 1
             i_offset = 16 if piece == 'i' else 0
-            if tetris.mode == 'versus':
+            if tetris.mode in ('versus', 'bot'):
                 offset += 15
             x = board.x + board.w + offset
             y = board.y + 40 + Piece.MINO_SIZE * index * 3 - i_offset
