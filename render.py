@@ -142,7 +142,7 @@ class Renderer:
         stat_y_start = game.board.y + game.board.h / 3
         stat_x_start = game.board.x - 10
         # Time
-        time_raw = game.final_time if game.locked_out else pygame.time.get_ticks() - game.start_time
+        time_raw = game.final_time if game.locked_out or game.mode in ('bot', 'versus') and game.final_time != 0 and game.opponent.locked_out else pygame.time.get_ticks() - game.start_time
         hours = '' if time_raw < 3600000 else time_raw // 3600000
         minutes = (time_raw // 60000) % 60
         minutes_display = '00' if minutes < 1 else f'0{minutes}' if minutes < 10 else minutes

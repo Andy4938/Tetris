@@ -44,6 +44,7 @@ class Game:
         self.attack = 0
         self.last_attack = 0
         self.pc = False
+        self.final_time = 0
 
         self.KEYBINDS = keybinds if keybinds else dict(Keybinds.DEFAULTS[player])
 
@@ -172,7 +173,8 @@ class Game:
             self.handle_garbage()
         self.locked_out = self.current.test_lockout(self, self.board.matrix)
         # self.mg.generate(self.current.type)
-        if self.locked_out:
+        if self.locked_out or self.mode in ('bot', 'versus') and self.opponent.locked_out:
+            self.locked_out = True
             self.final_time = pygame.time.get_ticks() - self.start_time
 
     def apply_input(self, action):
